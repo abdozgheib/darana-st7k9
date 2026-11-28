@@ -33,7 +33,9 @@ header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:
 .bar select option{color:#000}
 .chips{display:flex;gap:7px;overflow-x:auto;padding:10px 14px;background:var(--bg);position:sticky;z-index:4;scrollbar-width:none;border-bottom:1px solid var(--line)}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 12px;font-size:13.5px;font-family:inherit;white-space:nowrap}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+@media (hover:hover) and (pointer:fine){ .chips{flex-wrap:wrap;overflow:visible} main,.count{max-width:900px;margin-left:auto;margin-right:auto} }
+.chip{flex:0 0 auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 12px;font-size:13.5px;font-family:inherit;white-space:nowrap}
 .chip b{font-weight:400;color:var(--muted);font-size:11.5px;margin-right:4px}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .chip.on b{color:#c9d1db}
@@ -204,6 +206,8 @@ function openSheet(x){
 function closeSheet(){ $("sheet").classList.remove("show"); setTimeout(()=>$("back").style.display="none",200); }
 $("back").onclick=closeSheet; $("sX").onclick=closeSheet;
 
+// mouse wheel scrolls chips sideways (if not wrapped)
+$("chips").addEventListener("wheel",e=>{const c=$("chips"); if(c.scrollWidth>c.clientWidth && Math.abs(e.deltaY)>Math.abs(e.deltaX)){c.scrollLeft-=e.deltaY; e.preventDefault();}},{passive:false});
 // chips sticky below header
 function placeChips(){ $("chips").style.top = document.querySelector("header").offsetHeight+"px"; }
 window.addEventListener("resize",placeChips);
