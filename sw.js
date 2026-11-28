@@ -1,7 +1,7 @@
 // Darana offline service worker v2
 // Pages: try network for max 3s (to get updates), otherwise serve the saved copy.
 // Other files: saved copy first.
-const C = "darana-v2";
+const C = "darana-v3";
 const BASE = self.registration.scope; // e.g. https://abdozgheib.github.io/darana-st7k9/
 const FILES = ["", "index.html", "manifest.json", "icon-180.png", "icon-512.png"].map(f => BASE + f);
 
