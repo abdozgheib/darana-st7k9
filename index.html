@@ -71,7 +71,7 @@ mark{background:#ffe7a8;color:inherit;border-radius:3px;padding:0 1px}
 <header>
   <div class="top">
     <div class="brand">Darana<small>Accessories · Stock</small></div>
-    <div class="stats" id="stats"></div>
+    <div class="stats"><div id="stats"></div><div id="off" style="margin-top:2px;color:#e9c98f">⏳ عم يتحضّر offline…</div></div>
   </div>
   <div class="search">
     <span class="ic">🔍</span>
@@ -217,7 +217,14 @@ function placeChips(){ $("chips").style.top = document.querySelector("header").o
 window.addEventListener("resize",placeChips);
 setStockBtn(); buildChips(); render(); placeChips();
 
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{});
+async function offlineCheck(){
+  try{ const ks=await caches.keys(); for(const k of ks){ const c=await caches.open(k); if(await c.match(new URL("index.html",location.href).href)){ $("off").textContent="✅ جاهز offline"; $("off").style.color="#9fe0b5"; return; } } }catch(e){}
+  setTimeout(offlineCheck,1500);
+}
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{ $("off").textContent="⚠️ offline ما اشتغل"; });
+  offlineCheck();
+} else { $("off").style.display="none"; }
 </script>
 </body>
 </html>
